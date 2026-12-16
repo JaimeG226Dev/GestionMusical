@@ -19,30 +19,48 @@ Aplicación de escritorio para gestionar las ventas y el stock de una tienda de 
 - [FlatLaf](https://www.formdev.com/flatlaf/) para el aspecto de la interfaz
 - iText 5 para PDF y Apache POI para Excel
 - JUnit 5 para los tests
+- Maven para compilar y gestionar las librerías
 
 ## Estructura
 
 ```
-src/com/gestionmusical/
-  model/        Clases del dominio: Producto, Venta, Cliente, Usuario…
-  dao/          Acceso a la base de datos (un DAO por tabla)
-  database/     Creación de las tablas y conexión con SQLite
-  controller/   Lógica de inicio de sesión
-  view/         Ventanas y paneles de Swing
-  util/         Tema de la interfaz
-test/           Tests de UsuarioDAO (hash de contraseñas e inicio de sesión)
+GestionMusical/
+  src/com/gestionmusical/
+    model/        Clases del dominio: Producto, Venta, Cliente, Usuario…
+    dao/          Acceso a la base de datos (un DAO por tabla)
+    database/     Creación de las tablas y conexión con SQLite
+    controller/   Lógica de inicio de sesión
+    view/         Ventanas y paneles de Swing
+    util/         Tema de la interfaz
+  test/           Tests de UsuarioDAO (hash de contraseñas e inicio de sesión)
+  pom.xml         Proyecto Maven: librerías, versiones y generación del .jar
 ```
 
-## Cómo ejecutarlo
+## Descargar y usar
 
-1. Abre la carpeta `GestionMusical` con **NetBeans** (es un proyecto Ant).
-2. Las librerías van en la carpeta `lib/`. El repositorio incluye `sqlite-jdbc` y `flatlaf`; descarga también estas y cópialas en `lib/`:
-   - `itextpdf-5.5.13.3.jar`
-   - `poi-5.2.3.jar` y `poi-ooxml-5.2.3.jar`
-   - Para los tests: `junit-jupiter-api-5.10.0.jar`, `junit-platform-engine-1.10.0.jar`, `junit-platform-console-standalone-1.10.0.jar` y `opentest4j-1.3.0.jar`
-3. Ejecuta el proyecto. La primera vez se crea la base de datos `gestion_musical.db`.
+Descarga **`GestionMusical.jar`** desde la página de [**Releases**](../../releases/latest). Lleva todas las librerías dentro y solo necesita **Java 17 o posterior**:
+
+```bash
+java -jar GestionMusical.jar
+```
+
+La base de datos `gestion_musical.db` se crea en la carpeta desde la que la ejecutas.
 
 Usuario de prueba: **admin** / **admin123**. Cámbialo si vas a usar la aplicación con datos reales.
+
+## Compilar desde el código
+
+El proyecto usa **Maven**, que descarga solo las librerías que hacen falta. Necesitas Java 17 o posterior y Maven.
+
+```bash
+cd GestionMusical
+mvn package          # compila, ejecuta los tests y genera target/GestionMusical.jar
+java -jar target/GestionMusical.jar
+```
+
+- `mvn test` ejecuta solo los tests.
+- NetBeans, IntelliJ IDEA y VS Code abren la carpeta `GestionMusical` directamente como proyecto Maven.
+- La carpeta incluye una base de datos de ejemplo con productos, clientes y ventas. Si la borras, la aplicación crea una vacía con el usuario de prueba.
 
 ## Licencia
 
